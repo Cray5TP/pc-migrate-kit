@@ -1,0 +1,100 @@
+{
+  "catch": {
+    "trials": 200,
+    "items_per_manifest": 119,
+    "planted": 6014,
+    "caught": 6014,
+    "false_alarms": 0,
+    "clean_items_checked": 17786,
+    "by_section": {
+      "env": {
+        "planted": 204,
+        "caught": 204
+      },
+      "junctions": {
+        "planted": 385,
+        "caught": 385
+      },
+      "node": {
+        "planted": 46,
+        "caught": 46
+      },
+      "path": {
+        "planted": 1022,
+        "caught": 1022
+      },
+      "python": {
+        "planted": 107,
+        "caught": 107
+      },
+      "tasks": {
+        "planted": 647,
+        "caught": 647
+      },
+      "venvs": {
+        "planted": 627,
+        "caught": 627
+      },
+      "winget": {
+        "planted": 2976,
+        "caught": 2976
+      }
+    }
+  },
+  "diff_speed": {
+    "items": 953,
+    "median_ms": 7.7
+  },
+  "leak": {
+    "fake_secrets_planted": 8,
+    "places": [
+      "env values",
+      ".env",
+      ".ssh key",
+      "credentials.json",
+      "browser Cookies",
+      "browser Login Data",
+      "pyvenv.cfg command line",
+      "scheduled task arguments"
+    ],
+    "leaked": 0,
+    "returncode": 0,
+    "env_names_recorded_without_values": []
+  },
+  "scan": {
+    "folders": 300,
+    "venvs_planted": 12,
+    "venvs_found": 12,
+    "packages_per_venv": 150,
+    "median_s": 0.1
+  },
+  "real_pc": {
+    "seconds_by_step": {
+      "winget": 0.0,
+      "python": 0.09,
+      "node": 0.11,
+      "scan": 0.336,
+      "path": 0.029,
+      "tasks": 4.579
+    },
+    "winget_skipped": true,
+    "inventory_runs_s": [
+      2.5,
+      2.0,
+      2.7
+    ],
+    "inventory_median_s": 2.5,
+    "check_s": 4.9,
+    "items": 81,
+    "pass": 81,
+    "fail": 0,
+    "sections": {
+      "python": 3,
+      "node": 1,
+      "venvs": 0,
+      "junctions": 8,
+      "path": 31,
+      "tasks": 38
+    }
+  }
+}

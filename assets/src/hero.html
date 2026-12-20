@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="i18n.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:60px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:52px;align-items:center}
+h1{font:800 58px/1.08 var(--sans);letter-spacing:-.035em;margin:22px 0 20px}
+html.ko h1{font-size:50px;line-height:1.18;letter-spacing:-.04em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--opus));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 20px/1.5 var(--sans);color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}.chips .chip{font-size:14px;padding:9px 11px}
+.stat{padding:34px 36px 28px;position:relative}
+.stat .big{font:700 70px/1 var(--mono);letter-spacing:-.05em;margin:16px 0 10px}
+.stat .lbl{font:500 18px/1.4 var(--sans)}
+.bars{margin-top:24px;display:grid;gap:12px}
+.bar{height:12px;border-radius:4px}
+.row{display:flex;justify-content:space-between;font:500 13px var(--mono);color:var(--text-secondary);margin-bottom:5px}
+.row b{color:var(--text-primary);font-weight:500}
+.badge{position:absolute;top:22px;right:22px;font:600 12px var(--mono);color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+.note{font:400 14px/1.5 var(--sans);color:var(--text-secondary);margin-top:16px}.note b{color:var(--text-primary)}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow" data-k="hero_eyebrow">new-PC checklist · pcmigrate.py</div>
+  <h1 data-k="hero_h1">Switching PCs?<br>Tick off <em>everything</em><br>you had.</h1>
+  <p class="sub" data-k="hero_sub">Write a Windows PC down as a manifest, then check the new one: pass or fail per item, with the fix command. Secrets are never copied.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>winget <small data-k="hero_chip1">apps</small></span>
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>venv <small data-k="hero_chip2">envs</small></span>
+    <span class="chip"><span class="dot" style="background:var(--sonnet)"></span>tasks <small data-k="hero_chip3">scheduled</small></span>
+    <span class="chip"><span class="dot" style="background:var(--fable)"></span>junctions <small data-k="hero_chip4">links</small></span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow" data-k="hero_c1">200 simulated PCs · 119 items each</div>
+  <div class="big">{{catch.caught|n}}<span style="color:var(--text-tertiary);font-size:40px">/{{catch.planted|n}}</span></div>
+  <div class="lbl" data-k="hero_big_l">planted problems caught · 0 false alarms</div>
+  <div class="bars">
+    <div><div class="row"><span data-k="hero_r1">inventory of this PC ({{real_pc.items}} items)</span><b>{{real_pc.inventory_median_s}} s</b></div><div class="bar" style="background:var(--haiku);width:{{real_pc.inventory_median_s|w}}%"></div></div>
+    <div><div class="row"><span data-k="hero_r2">live check on the same PC</span><b>{{real_pc.check_s}} s</b></div><div class="bar" style="background:var(--opus);width:{{real_pc.check_s|w}}%"></div></div>
+  </div>
+  <div class="note" data-k="hero_note">8 fake secrets planted in every likely place: <b>0</b> reached the manifest.</div>
+</div>
+</div></body></html>

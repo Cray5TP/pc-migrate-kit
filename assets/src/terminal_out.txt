@@ -1,0 +1,24 @@
+wrote manifest.json: 81 items in 1.4 s (winget 0.0s, python 0.03s, node 0.042s, scan 0.046s, path 0.003s, tasks 1.311s)
+---
+
+SCHEDULED TASKS
+  [PASS] \Nightly00
+  [FAIL] \Nightly01
+         fix: Recreate it in Task Scheduler (taskschd.msc)
+  [PASS] \Nightly02
+
+FOLDER JUNCTIONS
+  [FAIL] %USERPROFILE%\Documents\Link00 (points to %USERPROFILE%\somewhere\else)
+         fix: rmdir "%USERPROFILE%\Documents\Link00" & mklink /J "%USERPROFILE%\Documents\Link00" "%USERPROFILE%\storage\Folder00"
+  [FAIL] %USERPROFILE%\Documents\Link01 (points to %USERPROFILE%\somewhere\else)
+         fix: rmdir "%USERPROFILE%\Documents\Link01" & mklink /J "%USERPROFILE%\Documents\Link01" "%USERPROFILE%\storage\Folder01"
+
+ENVIRONMENT VARIABLE NAMES
+  [FAIL] MY_SETTING_0 (variable not set)
+         fix: setx MY_SETTING_0 <your value>   (the kit never stores values, so you type it yourself)
+  [PASS] MY_SETTING_1
+
+RESULT: 18 pass, 12 fail, 0 skipped -> NOT READY
+---
+.............                                                            [100%]
+13 passed in 0.30s

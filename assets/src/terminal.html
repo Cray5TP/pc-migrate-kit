@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+body{width:960px;height:600px}
+.win{margin:18px;height:564px;background:#0f1012;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bar{height:34px;background:#1a1a1a;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 14px;font:500 12px var(--mono);color:var(--text-tertiary)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#444}
+pre{font:500 12.2px/16.6px var(--mono);color:#cfcfcf;padding:14px 18px;white-space:pre-wrap}
+.p{color:var(--haiku)}.f{color:var(--bad)}.c{color:#e8e8e8}.d{color:#7d7d7d}
+</style></head><body><div class="win"><div class="bar"><i></i><i></i><i></i><span style="margin-left:10px">terminal</span></div><pre id="t"></pre></div>
+<script>
+const RAW = {{__term__}};
+// build script: [text, kind]; commands are typed, output appears line by line
+const L = []; let sec = 0;
+const parts = RAW.split('\n---\n');
+const cmds = ['python pcmigrate.py inventory -o manifest.json --skip winget',
+  'python pcmigrate.py check examples/demo-manifest.json --against examples/demo-new-pc.json',
+  'python -m pytest -q'];
+parts.forEach((p, i) => { L.push(['$ ' + cmds[i], 'cmd']); p.trim().split('\n').forEach(x => L.push([x, 'out'])); L.push(['', 'out']); });
+L.splice(L.length - 1, 1);
+L.splice(L.findIndex(l => l[0].startsWith('$ python pcmigrate.py check')) + 1, 0, ['  ... (last 19 lines shown)', 'd']);
+function render(t) {
+  let time = 0.4, html = [];
+  for (const [txt, kind] of L) {
+    if (kind === 'cmd') { const n = Math.floor((t - time) * 40); if (n <= 0) break; const s = txt.slice(0, Math.min(n, txt.length)); html.push(`<span class="c">${s.replace(/</g,'&lt;')}</span>`); time += txt.length / 40 + 0.35; if (n < txt.length) break; }
+    else { if (t < time) break; let h = txt.replace(/</g,'&lt;').replace('[PASS]','<span class="p">[PASS]</span>').replace('[FAIL]','<span class="f">[FAIL]</span>'); html.push(h); time += 0.12; }
+  }
+  document.getElementById('t').innerHTML = html.join('\n');
+}
+render(0);
+</script></body></html>

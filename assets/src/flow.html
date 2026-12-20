@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="i18n.js"></script>
+<style>
+body{width:960px;height:540px}
+.frame{width:960px;height:540px;padding:34px 40px}
+.cols{display:grid;grid-template-columns:1fr 70px 1fr 70px 1.2fr;gap:0;align-items:start;margin-top:22px}
+.card{padding:18px;height:380px}
+h3{font:600 15px var(--sans);margin-bottom:14px}
+.arrow{align-self:center;text-align:center;font:700 30px var(--mono);color:var(--text-tertiary);margin-top:150px}
+.it{font:500 13px var(--mono);padding:7px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#cfcfcf}
+.it b{color:var(--haiku)} pre{font:500 11.5px/1.55 var(--mono);color:#9c9c9c}
+.row{font:500 13px var(--mono);padding:6px 0;display:flex;gap:8px;color:#cfcfcf}
+.p{color:var(--haiku)}.f{color:var(--bad)} .fx{font:400 11px var(--mono);color:var(--text-tertiary);padding:0 0 4px 50px}
+.hd{font:600 20px var(--sans);letter-spacing:-.02em}.hd em{font-style:normal;color:var(--haiku)}
+</style></head><body><div class="frame">
+<div class="hd"><span id="o"></span> <em>→</em> <span id="n"></span></div>
+<div class="cols">
+ <div class="card" id="c1"><h3 id="h1"></h3><div id="i1"></div></div><div class="arrow">›</div>
+ <div class="card" id="c2"><h3 id="h2"></h3><pre id="j"></pre></div><div class="arrow">›</div>
+ <div class="card" id="c3"><h3 id="h3"></h3><div id="r"></div><div class="fx" style="padding:10px 0 0;font:400 12px var(--sans)" id="fx"></div></div>
+</div></div>
+<script>
+const S = IS_KO ? KO.flow_sec : {winget:'apps',python:'Python',venvs:'virtual envs',path:'PATH folders',tasks:'scheduled tasks',junctions:'junctions'};
+const cnt = {winget:12, python:2, venvs:3, path:5, tasks:3, junctions:2};
+document.getElementById('o').textContent = T('flow_old','Old PC'); document.getElementById('n').textContent = T('flow_new','New PC');
+document.getElementById('h1').textContent = T('flow_t1','1. Read-only scan'); document.getElementById('h2').textContent = T('flow_t2','2. manifest.json (no secrets)');
+document.getElementById('h3').textContent = T('flow_t3','3. Pass or fail per item'); document.getElementById('fx').textContent = T('flow_fix','Each failure comes with a fix command');
+const keys = Object.keys(cnt);
+const rows = [['pass','Git.Git'],['fail','Notepad++.Notepad++'],['pass','Python 3.12'],['fail','venv app00'],['pass','PATH Tool00'],['fail','task \\Nightly01'],['pass','junction Link00']];
+const json = ['{','  "winget": ["Git.Git", ...],','  "python": ["3.12", "3.11"],','  "venvs": [{"python":"3.12",','     "packages": [...]}],','  "path": ["%LOCALAPPDATA%\\\\..."],','  "tasks": [{"name":"\\\\Nightly01"}],','  "junctions": [...]','}'];
+function render(t){
+  const a = Math.min(keys.length, Math.floor(t/0.6));
+  document.getElementById('i1').innerHTML = keys.slice(0,a).map(k=>`<div class="it"><span>${S[k]}</span><b>${cnt[k]}</b></div>`).join('');
+  const b = Math.max(0, Math.min(json.length, Math.floor((t-3.8)/0.25)));
+  document.getElementById('j').textContent = json.slice(0,b).join('\n');
+  const c = Math.max(0, Math.min(rows.length, Math.floor((t-5.6)/0.45)));
+  document.getElementById('r').innerHTML = rows.slice(0,c).map(([s,x])=>`<div class="row"><span class="${s==='pass'?'p':'f'}">[${s.toUpperCase()}]</span>${x}</div>`).join('');
+  document.getElementById('fx').style.opacity = t > 8.2 ? 1 : 0;
+}
+render(0);
+</script></body></html>

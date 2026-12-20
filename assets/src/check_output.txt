@@ -1,0 +1,61 @@
+pc-migrate-kit check - manifest from 2026-01-15, 30 items, snapshot file, 0.0 s
+
+APPS INSTALLED WITH WINGET
+  [PASS] Git.Git
+  [PASS] Python.Python.3.12
+  [PASS] OpenJS.NodeJS.LTS
+  [PASS] Microsoft.VisualStudioCode
+  [PASS] 7zip.7zip
+  [PASS] VideoLAN.VLC
+  [FAIL] Notepad++.Notepad++
+         fix: winget install --id Notepad++.Notepad++ -e
+  [PASS] Mozilla.Firefox
+  [PASS] GIMP.GIMP
+  [PASS] OBSProject.OBSStudio
+  [PASS] Docker.DockerDesktop
+  [FAIL] Microsoft.PowerToys
+         fix: winget install --id Microsoft.PowerToys -e
+
+PYTHON VERSIONS
+  [PASS] Python 3.12
+  [FAIL] Python 3.11
+         fix: winget install --id Python.Python.3.11 -e
+
+NODE.JS
+  [PASS] Node.js 22.x
+
+PYTHON VIRTUAL ENVIRONMENTS
+  [FAIL] %USERPROFILE%\projects\app00\.venv (no virtual environment here)
+         fix: py -3.11 -m venv "%USERPROFILE%\projects\app00\.venv"
+  [FAIL] %USERPROFILE%\projects\app01\.venv (no virtual environment here)
+         fix: py -3.11 -m venv "%USERPROFILE%\projects\app01\.venv"
+  [PASS] %USERPROFILE%\projects\app02\.venv
+
+PATH FOLDERS
+  [PASS] %LOCALAPPDATA%\Programs\Tool00\bin
+  [FAIL] %LOCALAPPDATA%\Programs\Tool01\bin (not on PATH, or the folder does not exist)
+         fix: add this folder to PATH (Win+R, sysdm.cpl, Advanced, Environment Variables, Path, New)
+  [FAIL] %LOCALAPPDATA%\Programs\Tool02\bin (not on PATH, or the folder does not exist)
+         fix: add this folder to PATH (Win+R, sysdm.cpl, Advanced, Environment Variables, Path, New)
+  [FAIL] %LOCALAPPDATA%\Programs\Tool03\bin (not on PATH, or the folder does not exist)
+         fix: add this folder to PATH (Win+R, sysdm.cpl, Advanced, Environment Variables, Path, New)
+  [PASS] %LOCALAPPDATA%\Programs\Tool04\bin
+
+SCHEDULED TASKS
+  [PASS] \Nightly00
+  [FAIL] \Nightly01
+         fix: Recreate it in Task Scheduler (taskschd.msc)
+  [PASS] \Nightly02
+
+FOLDER JUNCTIONS
+  [FAIL] %USERPROFILE%\Documents\Link00 (points to %USERPROFILE%\somewhere\else)
+         fix: rmdir "%USERPROFILE%\Documents\Link00" & mklink /J "%USERPROFILE%\Documents\Link00" "%USERPROFILE%\storage\Folder00"
+  [FAIL] %USERPROFILE%\Documents\Link01 (points to %USERPROFILE%\somewhere\else)
+         fix: rmdir "%USERPROFILE%\Documents\Link01" & mklink /J "%USERPROFILE%\Documents\Link01" "%USERPROFILE%\storage\Folder01"
+
+ENVIRONMENT VARIABLE NAMES
+  [FAIL] MY_SETTING_0 (variable not set)
+         fix: setx MY_SETTING_0 <your value>   (the kit never stores values, so you type it yourself)
+  [PASS] MY_SETTING_1
+
+RESULT: 18 pass, 12 fail, 0 skipped -> NOT READY

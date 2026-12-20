@@ -1,0 +1,62 @@
+{
+  "scan": {
+    "roots": [
+      "%USERPROFILE%"
+    ],
+    "depth": 3
+  },
+  "winget": [
+    "Git.Git",
+    "Python.Python.3.12",
+    "OpenJS.NodeJS.LTS",
+    "Microsoft.VisualStudioCode",
+    "7zip.7zip",
+    "VideoLAN.VLC",
+    "Mozilla.Firefox",
+    "GIMP.GIMP",
+    "OBSProject.OBSStudio",
+    "Docker.DockerDesktop"
+  ],
+  "python": [
+    "3.12"
+  ],
+  "node": "22",
+  "venvs": [
+    {
+      "path": "%USERPROFILE%\\projects\\app02\\.venv",
+      "python": "3.12",
+      "packages": [
+        "flask==3.0.3",
+        "numpy==1.26.4",
+        "pandas==2.2.2",
+        "pyyaml==6.0.2",
+        "requests==2.32.3"
+      ]
+    }
+  ],
+  "path": [
+    "%LOCALAPPDATA%\\Programs\\Tool00\\bin",
+    "%LOCALAPPDATA%\\Programs\\Tool04\\bin"
+  ],
+  "tasks": [
+    {
+      "name": "\\Nightly00"
+    },
+    {
+      "name": "\\Nightly02"
+    }
+  ],
+  "junctions": [
+    {
+      "path": "%USERPROFILE%\\Documents\\Link00",
+      "target": "%USERPROFILE%\\somewhere\\else"
+    },
+    {
+      "path": "%USERPROFILE%\\Documents\\Link01",
+      "target": "%USERPROFILE%\\somewhere\\else"
+    }
+  ],
+  "env_names": [
+    "MY_SETTING_1"
+  ]
+}

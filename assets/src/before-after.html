@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="i18n.js"></script>
+<style>
+.frame{width:1600px;height:1540px;padding:40px 44px;display:grid;grid-template-columns:1fr 1.7fr;gap:28px}
+.p{padding:24px 28px;position:relative}
+.tag{display:inline-block;font:700 17px var(--sans);padding:6px 14px;border-radius:8px;margin-bottom:16px}
+.tag.b{background:#3a2022;color:#ff8a8f}.tag.a{background:#12332d;color:#4fd8bc}
+.cap{font:400 15px/1.5 var(--sans);color:var(--text-secondary);margin-bottom:18px;min-height:46px}
+.todo{font:500 17px/1 var(--mono);color:#cfcfcf;background:#141414;border:1px dashed #3a3a3a;border-radius:10px;padding:22px 24px}
+.todo h4{font:600 16px var(--mono);margin-bottom:18px;color:#8c8c8c}
+.todo div{padding:12px 0;border-bottom:1px solid #242424;color:#a8a8a8}
+pre{font:500 13.4px/1.52 var(--mono);color:#cfcfcf;background:#0f1012;border:1px solid var(--line);border-radius:10px;padding:18px 20px;white-space:pre-wrap}
+pre .p1{color:var(--haiku)}pre .f1{color:var(--bad);font-weight:700}pre .h{color:#e8e8e8;font-weight:700}pre .x{color:#8e8e8e}
+</style></head><body><div class="frame">
+<div class="card p"><span class="tag b" data-k="ba_before">Before</span>
+ <div class="cap" data-k="ba_cap_before">A checklist written from memory. It usually looks like this (illustrative).</div>
+ <div class="todo"><h4 data-k="ba_t">NEW PC TODO (from memory)</h4>
+ <div>[ ] <span data-k="ba_l1">install apps ... which ones?</span></div><div>[ ] <span data-k="ba_l2">Python ... which version?</span></div>
+ <div>[ ] <span data-k="ba_l3">Node</span></div><div>[ ] <span data-k="ba_l4">virtual envs ... where were they?</span></div>
+ <div>[ ] <span data-k="ba_l5">PATH ... ???</span></div><div>[ ] <span data-k="ba_l6">that task that ran every night</span></div>
+ <div>[ ] <span data-k="ba_l7">folder links</span></div><div>[ ] <span data-k="ba_l8">??? there was something else</span></div></div></div>
+<div class="card p"><span class="tag a" data-k="ba_after">After</span>
+ <div class="cap" data-k="ba_cap_after">Real output of `pcmigrate check` (a synthetic new PC with planted gaps).</div>
+ <pre id="o">{{__out__}}</pre></div>
+</div>
+<script>
+const o = document.getElementById('o');
+o.innerHTML = o.textContent.split('\n').map(l => l.replace('[PASS]','<span class="p1">[PASS]</span>').replace('[FAIL]','<span class="f1">[FAIL]</span>')
+  .replace(/^(  *)fix:/,'$1<span class="x">fix:</span>').replace(/^([A-Z][A-Z .\/]+)$/,'<span class="h">$1</span>').replace(/^(RESULT.*)$/,'<span class="h">$1</span>')).join('\n');
+</script></body></html>
